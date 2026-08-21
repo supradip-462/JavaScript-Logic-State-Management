@@ -72,8 +72,7 @@ Attach files directly to tasks with native Drag & Drop support or via file brows
 > **No installation or dependencies required!** TaskPulse Ultra runs pure Vanilla Web Technologies.
 
 ### Method 1: Direct Browser Launch
-1. Open the project folder:  
-   `g:\Internship-Thinex\Web Development\Third_Project\`
+1. Open the project root directory in your file explorer.
 2. Double-click **`index.html`** (or open with Chrome, Edge, Firefox, or Brave).
 
 ---
@@ -82,10 +81,7 @@ Attach files directly to tasks with native Drag & Drop support or via file brows
 Run a lightweight HTTP server using Python in your terminal:
 
 ```bash
-# Navigate to project folder
-cd "g:\Internship-Thinex\Web Development\Third_Project"
-
-# Start HTTP Server on Port 3000
+# Open terminal inside the project directory
 python -m http.server 3000
 ```
 Open **`http://localhost:3000`** in your browser.
@@ -101,7 +97,7 @@ Open **`http://localhost:3000`** in your browser.
 ## 📂 Project Architecture
 
 ```text
-Third_Project/
+TaskPulse-Ultra/
 │
 ├── 📄 index.html        # Main Semantic HTML5 Layout & Modals
 ├── 🎨 style.css         # Glassmorphism System, Variables & Animations
