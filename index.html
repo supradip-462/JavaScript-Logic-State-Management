@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="TaskPulse Ultra - Sleek, Next-Gen State Management & Task Hub with File Attachments (JPG, PDF, Word, Excel, TXT), LocalStorage Persistence & Advanced Analytics." />
+  <title>TaskPulse Ultra — Premium Task & State Hub</title>
+
+  <!-- Google Fonts: Space Grotesk, Outfit, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome 6 Pro Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Ambient Animated Cyber Gradient Orbs & Grid -->
+  <div class="app-background">
+    <div class="cyber-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="glow-orb orb-4"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Navbar / Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-logo-container">
+          <div class="brand-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <span class="live-dot" title="System Active"></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>TaskPulse</h1>
+            <span class="ultra-badge"><i class="fa-solid fa-crown"></i> ULTRA</span>
+          </div>
+          <span class="brand-tagline">Task Management & File Hub</span>
+        </div>
+      </div>
+
+      <!-- Header Center: Real-Time Digital Clock -->
+      <div class="header-clock-widget">
+        <i class="fa-regular fa-clock clock-icon"></i>
+        <span id="liveClockTime" class="clock-time">00:00:00 AM</span>
+        <span id="liveClockDate" class="clock-date">Loading date...</span>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound FX" aria-label="Toggle Sound FX">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="exportDataBtn" class="icon-btn" title="Export Backup (JSON)" aria-label="Export Data">
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <label id="importDataLabel" class="icon-btn" title="Import Backup (JSON)" aria-label="Import Data">
+          <i class="fa-solid fa-upload"></i>
+          <input type="file" id="importDataInput" accept=".json" style="display: none;" />
+        </label>
+        <button id="shortcutsBtn" class="icon-btn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts">
+          <i class="fa-solid fa-keyboard"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Banner Card: Productivity Greeting -->
+    <div class="card hero-banner-card">
+      <div class="hero-content">
+        <div class="hero-text-group">
+          <span class="hero-subtitle"><i class="fa-solid fa-fire"></i> DAILY PRODUCTIVITY HUB</span>
+          <h2 id="greetingHeading" class="hero-heading">Welcome back, Creator!</h2>
+          <p class="hero-quote">"Focus on being productive instead of busy." — Stay organized & attached.</p>
+        </div>
+        <div class="hero-streak-badge">
+          <div class="streak-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="streak-info">
+            <span id="completedHeaderRatio" class="streak-val">0 / 0</span>
+            <span class="streak-lbl">Tasks Completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout Grid -->
+    <main class="main-layout">
+      <!-- Sidebar / Stats & Navigation -->
+      <aside class="sidebar-panel">
+        <!-- Progress Summary Card -->
+        <section class="card progress-card">
+          <h3 class="card-title"><i class="fa-solid fa-chart-pie"></i> Productivity Analytics</h3>
+
+          <div class="progress-ring-box">
+            <svg class="progress-ring-svg" width="130" height="130" viewBox="0 0 130 130">
+              <circle class="ring-bg" cx="65" cy="65" r="54" />
+              <circle id="ringProgressCircle" class="ring-circle" cx="65" cy="65" r="54" />
+            </svg>
+            <div class="ring-text">
+              <span id="progressPercent" class="ring-percent">0%</span>
+              <span class="ring-label">Done</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-icon stat-icon-total"><i class="fa-solid fa-list-check"></i></div>
+              <span id="statTotal" class="stat-number">0</span>
+              <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-box">
+              <div class="stat-icon stat-icon-active"><i class="fa-solid fa-hourglass-half"></i></div>
+              <span id="statActive" class="stat-number text-accent">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-box">
+              <div class="stat-icon stat-icon-completed"><i class="fa-solid fa-circle-check"></i></div>
+              <span id="statCompleted" class="stat-number text-success">0</span>
+              <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-box">
+              <div class="stat-icon stat-icon-files"><i class="fa-solid fa-paperclip"></i></div>
+              <span id="statFilesCount" class="stat-number text-purple">0</span>
+              <span class="stat-label">Attached Files</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories Navigation Sidebar -->
+        <section class="card category-card">
+          <h3 class="card-title"><i class="fa-solid fa-folder-open"></i> Categories</h3>
+          <ul id="categoryList" class="category-list">
+            <li class="category-item active" data-category="all">
+              <span class="cat-dot cat-all"></span>
+              <span class="cat-name">All Categories</span>
+              <span id="catCountAll" class="cat-badge">0</span>
+            </li>
+            <li class="category-item" data-category="Work">
+              <span class="cat-dot cat-work"></span>
+              <span class="cat-name">Work</span>
+              <span id="catCountWork" class="cat-badge">0</span>
+            </li>
+            <li class="category-item" data-category="Personal">
+              <span class="cat-dot cat-personal"></span>
+              <span class="cat-name">Personal</span>
+              <span id="catCountPersonal" class="cat-badge">0</span>
+            </li>
+            <li class="category-item" data-category="Study">
+              <span class="cat-dot cat-study"></span>
+              <span class="cat-name">Study</span>
+              <span id="catCountStudy" class="cat-badge">0</span>
+            </li>
+            <li class="category-item" data-category="Shopping">
+              <span class="cat-dot cat-shopping"></span>
+              <span class="cat-name">Shopping</span>
+              <span id="catCountShopping" class="cat-badge">0</span>
+            </li>
+            <li class="category-item" data-category="Health">
+              <span class="cat-dot cat-health"></span>
+              <span class="cat-name">Health</span>
+              <span id="catCountHealth" class="cat-badge">0</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Format Badges Information -->
+        <section class="card file-formats-card">
+          <h3 class="card-title"><i class="fa-solid fa-file-shield"></i> File Attachments</h3>
+          <div class="formats-pills">
+            <span class="format-pill format-image" title="JPG / PNG Images"><i class="fa-solid fa-image"></i>
+              JPG/PNG</span>
+            <span class="format-pill format-pdf" title="PDF Documents"><i class="fa-solid fa-file-pdf"></i> PDF</span>
+            <span class="format-pill format-word" title="Word Documents"><i class="fa-solid fa-file-word"></i>
+              DOCX</span>
+            <span class="format-pill format-excel" title="Excel Spreadsheets"><i class="fa-solid fa-file-excel"></i>
+              XLSX</span>
+            <span class="format-pill format-txt" title="Plain Text"><i class="fa-solid fa-file-lines"></i> TXT</span>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Task Area -->
+      <section class="tasks-panel">
+        <!-- New Task Creation Form with Dropzone -->
+        <div class="card task-input-card" id="taskInputCard">
+          <form id="taskForm" autocomplete="off">
+            <div class="input-main-row">
+              <div class="input-icon">
+                <i class="fa-solid fa-plus-circle"></i>
+              </div>
+              <input type="text" id="taskTitleInput" class="task-text-input"
+                placeholder="What is your next objective? (Press 'N' to quick type)" required />
+              <button type="submit" class="btn btn-primary" id="addTaskBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>Create Task</span>
+              </button>
+            </div>
+
+            <!-- Task Metadata Row -->
+            <div class="input-details-row">
+              <div class="form-group">
+                <label for="taskCategorySelect"><i class="fa-solid fa-tag"></i> Category</label>
+                <select id="taskCategorySelect" class="form-select">
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Health">Health</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="taskPrioritySelect"><i class="fa-solid fa-flag"></i> Priority</label>
+                <select id="taskPrioritySelect" class="form-select">
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High Priority 🔥</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="taskDueDateInput"><i class="fa-regular fa-calendar"></i> Due Date</label>
+                <input type="date" id="taskDueDateInput" class="form-input-date" />
+              </div>
+
+              <!-- Attach Files Button -->
+              <div class="form-group file-upload-group">
+                <label><i class="fa-solid fa-paperclip"></i> Files</label>
+                <label for="taskFileInput" class="file-select-btn">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span>Upload Files</span>
+                  <input type="file" id="taskFileInput" multiple
+                    accept=".jpg,.jpeg,.png,.webp,.txt,.pdf,.doc,.docx,.xls,.xlsx" style="display: none;" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Drag & Drop Staged Files Container -->
+            <div id="stagedFilesContainer" class="staged-files-container hidden">
+              <div class="staged-files-header">
+                <span>Staged File Attachments:</span>
+                <button type="button" id="clearStagedFilesBtn" class="btn-text danger-text">Remove All</button>
+              </div>
+              <div id="stagedFilesList" class="staged-files-list"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search & Filter Controls Bar -->
+        <div class="card controls-card">
+          <!-- Status Tabs -->
+          <div class="status-tabs" id="statusFilterTabs">
+            <button class="tab-btn active" data-filter="all">All Tasks</button>
+            <button class="tab-btn" data-filter="active">Active</button>
+            <button class="tab-btn" data-filter="completed">Completed</button>
+          </div>
+
+          <!-- Search & Sorting -->
+          <div class="controls-right">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="searchInput" placeholder="Search tasks or files... ( / )" />
+              <button id="clearSearchBtn" class="clear-search-btn hidden" title="Clear Search">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="sort-box">
+              <label for="sortSelect" class="sr-only">Sort Tasks</label>
+              <select id="sortSelect" class="form-select sort-select">
+                <option value="created-desc">Newest First</option>
+                <option value="created-asc">Oldest First</option>
+                <option value="priority-high">Highest Priority</option>
+                <option value="due-date">Due Date</option>
+                <option value="alphabetical">Alphabetical</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task List Area -->
+        <div class="task-list-wrapper">
+          <!-- Bulk Action Bar -->
+          <div class="bulk-bar" id="bulkBar">
+            <div class="bulk-left">
+              <button id="selectAllBtn" class="btn-text">
+                <i class="fa-regular fa-square-check"></i> Select / Toggle All
+              </button>
+            </div>
+            <div class="bulk-right">
+              <button id="clearCompletedBtn" class="btn-text danger-text">
+                <i class="fa-solid fa-trash-can"></i> Clear Completed (<span id="completedCountBadge">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Task Items Container -->
+          <ul id="taskList" class="task-list"></ul>
+
+          <!-- Empty State View -->
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon-glow">
+              <i class="fa-solid fa-sparkles"></i>
+            </div>
+            <h3 id="emptyStateTitle" class="empty-title">No tasks found</h3>
+            <p id="emptyStateSubtitle" class="empty-subtitle">Your task list is clear! Create a task above to start.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Task & Attachments Modal -->
+  <div id="editModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-sliders"></i> Edit Task & Attachments</h3>
+        <button id="closeEditModalBtn" class="modal-close-btn" aria-label="Close Modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="editTaskForm" class="modal-body">
+        <input type="hidden" id="editTaskId" />
+
+        <div class="form-group full-width">
+          <label for="editTaskTitle">Task Objective</label>
+          <input type="text" id="editTaskTitle" class="form-input" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editTaskCategory">Category</label>
+            <select id="editTaskCategory" class="form-select">
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editTaskPriority">Priority</label>
+            <select id="editTaskPriority" class="form-select">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="editTaskDueDate">Due Date</label>
+          <input type="date" id="editTaskDueDate" class="form-input-date" />
+        </div>
+
+        <!-- Subtasks Checklist Section -->
+        <div class="subtasks-section">
+          <label class="subtask-label"><i class="fa-solid fa-list-check"></i> Subtasks / Checklist</label>
+          <div class="subtask-input-group">
+            <input type="text" id="newSubtaskInput" class="form-input" placeholder="Add subtask step..." />
+            <button type="button" id="addSubtaskBtn" class="btn btn-secondary">
+              <i class="fa-solid fa-plus"></i> Add
+            </button>
+          </div>
+          <ul id="editSubtaskList" class="modal-subtask-list"></ul>
+        </div>
+
+        <!-- File Attachments Section inside Modal -->
+        <div class="modal-attachments-section">
+          <div class="modal-attachments-header">
+            <label class="subtask-label"><i class="fa-solid fa-paperclip"></i> Attached Files</label>
+            <label for="editFileInput" class="btn-text text-accent" style="cursor:pointer;">
+              <i class="fa-solid fa-plus"></i> Add File
+              <input type="file" id="editFileInput" multiple
+                accept=".jpg,.jpeg,.png,.webp,.txt,.pdf,.doc,.docx,.xls,.xlsx" style="display:none;" />
+            </label>
+          </div>
+          <div id="modalAttachmentsList" class="modal-attachments-list"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="lightbox-content">
+      <button id="closeLightboxBtn" class="lightbox-close-btn" aria-label="Close Lightbox">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightboxImage" src="" alt="Attachment Preview" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-keyboard"></i> Shortcuts</h3>
+        <button id="closeShortcutsModalBtn" class="modal-close-btn" aria-label="Close Modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-list">
+          <div class="shortcut-item"><kbd>N</kbd> <span>Focus task input</span></div>
+          <div class="shortcut-item"><kbd>/</kbd> <span>Search tasks & files</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd> <span>Close modal / clear search</span></div>
+          <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>C</kbd> <span>Clear completed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Main Application Logic Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
